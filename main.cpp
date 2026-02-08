@@ -17,7 +17,8 @@ void displayMenu() {
     std::cout << "2. Deposit money" << std::endl;
     std::cout << "3. Withdraw money" << std::endl;
     std::cout << "4. Display account details" << std::endl;
-    std::cout << "5. Exit" << std::endl;
+    std::cout << "5. Compare two accounts" << std::endl;
+    std::cout << "6. Exit" << std::endl;
     std::cout << "Enter your choice: ";
 }
 
@@ -57,30 +58,19 @@ int main() {
 // Handle menu options
 // create a new account
         if (choice == 1) {
-            std::string accNum, name;
-            double balance;
+            // Consume the newline character left by `std::cin >> choice;`
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 
-            std::cout << "Enter account number: ";
-            std::cin >> accNum;
+            // Use the static method to encapsulate account creation logic
+            BankAccount newAccount = BankAccount::createAccountFromInput();
 
-            if (findAccount(accounts, accNum)) {
+            // Check for duplicates before adding
+            if (findAccount(accounts, newAccount.getAccountNumber())) {
                 std::cout << "An account with this number already exists." << std::endl;
-                continue;
+            } else {
+                accounts.push_back(newAccount); // Add the new account to the vector
+                std::cout << "Account created successfully." << std::endl;
             }
-
-            std::cout << "Enter account holder name: ";
-            std::cin.ignore(); // Consume the newline character left by std::cin
-            std::getline(std::cin, name);
-
-            std::cout << "Enter initial balance: ";
-            std::cin >> balance;
-            if (std::cin.fail() || balance < 0) {
-                handleInvalidInput();
-                continue;
-            }
-
-            accounts.emplace_back(accNum, name, balance);
-            std::cout << "Account created successfully." << std::endl;
 // Deposit Money
         } else if (choice == 2) {
             std::string accNum;
@@ -96,7 +86,7 @@ int main() {
                     handleInvalidInput();
                     continue;
                 }
-                account->deposit(amount);
+                *account += amount; // Use the overloaded += operator
                 std::cout << "Deposit successful. New balance: " << account->getBalance() << std::endl;
             } else {
                 std::cout << "Account not found." << std::endl;
@@ -116,12 +106,8 @@ int main() {
                     handleInvalidInput();
                     continue;
                 }
-                if (amount > account->getBalance()) {
-                    std::cout << "Insufficient funds." << std::endl;
-                } else {
-                    account->withdraw(amount);
-                    std::cout << "Withdrawal successful. New balance: " << account->getBalance() << std::endl;
-                }
+                *account -= amount; // Use the overloaded -= operator
+                std::cout << "Withdrawal successful. New balance: " << account->getBalance() << std::endl;
             } else {
                 std::cout << "Account not found." << std::endl;
             }
@@ -133,19 +119,42 @@ int main() {
 
             BankAccount* account = findAccount(accounts, accNum);
             if (account) {
-                std::cout << "Account Holder: " << account->getAccountHolderName() << std::endl;
-                std::cout << "Account Number: " << account->getAccountNumber() << std::endl;
-                std::cout << "Balance: $" << account->getBalance() << std::endl;
+                // Use the static print method for clean, consistent output
+                BankAccount::printAccount(*account);
             } else {
                 std::cout << "Account not found." << std::endl;
             }
-            // Exit the program
         } else if (choice == 5) {
+            std::string accNum1, accNum2;
+            std::cout << "Enter first account number: ";
+            std::cin >> accNum1;
+            std::cout << "Enter second account number: ";
+            std::cin >> accNum2;
+
+            BankAccount* acc1 = findAccount(accounts, accNum1);
+            BankAccount* acc2 = findAccount(accounts, accNum2);
+
+            if (acc1 && acc2) {
+                // Demonstrate the overloaded comparison operators
+                if (*acc1 == *acc2) {
+                    std::cout << "The accounts have the same account number (this shouldn't happen in this program)." << std::endl;
+                }
+                if (*acc1 < *acc2) {
+                    std::cout << "Account " << acc1->getAccountNumber() << " has a smaller balance than account " << acc2->getAccountNumber() << "." << std::endl;
+                }
+                if (*acc1 > *acc2) {
+                    std::cout << "Account " << acc1->getAccountNumber() << " has a larger balance than account " << acc2->getAccountNumber() << "." << std::endl;
+                }
+            } else {
+                std::cout << "One or both accounts not found." << std::endl;
+            }
+            // Exit the program
+        } else if (choice == 6) {
             std::cout << "Exiting program. Goodbye!" << std::endl;
         } else {
             std::cout << "Invalid choice. Please select a valid option." << std::endl;
         }
-    } while (choice != 5);
+    } while (choice != 6);
     return 0;
 }
 

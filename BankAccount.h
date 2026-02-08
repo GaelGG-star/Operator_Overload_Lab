@@ -15,6 +15,24 @@ private:
     double balance;
 
 public:
+    ~BankAccount(); // Destructor
+    BankAccount(const BankAccount& other); // Copy constructor
+    BankAccount& operator=(const BankAccount& other); // Copy Assignment Operator
+
+    // Member operators
+    BankAccount& operator+=(double amount);
+    BankAccount& operator-=(double amount);
+
+    // Comparison operators
+    bool operator==(const BankAccount& other) const;
+    bool operator<(const BankAccount& other) const;
+    bool operator>(const BankAccount& other) const;
+
+    // Static methods
+    static void printAccount(const BankAccount& account);
+    static BankAccount createAccountFromInput();
+
+    // Constructors
     BankAccount();
     BankAccount(std::string accountNumber, std::string accountHolderName, double balance);
 
@@ -30,6 +48,10 @@ public:
     void deposit(double amount);
     void withdraw(double amount);
 };
+
+// Non-member operators for expressions like `newAccount = oldAccount + 50;`
+BankAccount operator+(BankAccount lhs, double amount);
+BankAccount operator-(BankAccount lhs, double amount);
 
 
 #endif //OBJECTS_CLASSES_LAB_BANKACCOUNT_H
