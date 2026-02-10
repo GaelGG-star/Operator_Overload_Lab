@@ -20,57 +20,55 @@ BankAccount::BankAccount(std::string accountNumber, std::string accountHolderNam
     this->balance = balance;
 }
 
-// Getter methods
+// Getter methods for account number
 std::string BankAccount::getAccountNumber() const {
     return accountNumber;
 }
 
-// Getter methods
+// Getter methods for account holder name
 std::string BankAccount::getAccountHolderName() const {
     return accountHolderName;
 }
 
-// Getter methods
+// Getter methods for balance
 double BankAccount::getBalance() const {
     return balance;
 }
 
-// Setter method
+// Setter method for account holder name
 void BankAccount::setAccountHolderName(std::string name) {
     accountHolderName = name;
 }
 
-// Methods
+// Methods for depositing money
 void BankAccount::deposit(double amount) {
     if (amount > 0) {
         balance += amount;
     }
 }
 
-// Methods
+// Methods for withdrawing money
 void BankAccount::withdraw(double amount) {
     if (amount > 0 && amount <= balance) {
         balance -= amount;
     }
 }
 
-// Destructor
+// Destructor for BankAccount
 BankAccount::~BankAccount() {
     // No dynamic memory was allocated, so the destructor can be empty.
     // std::string and other standard library containers manage their own memory.
 }
 
-// Copy constructor
+// Copy constructor for BankAccount
 BankAccount::BankAccount(const BankAccount& other) {
     accountNumber = other.accountNumber;
     accountHolderName = other.accountHolderName;
     balance = other.balance;
-    std::cout << "Copy constructor called." << std::endl; // For learning purposes
 }
 
-// Copy Assignment Operator
+// Copy Assignment Operator for BankAccount
 BankAccount& BankAccount::operator=(const BankAccount& other) {
-    std::cout << "Copy assignment operator called." << std::endl; // For learning purposes
     // Check for self-assignment to prevent issues like `myAccount = myAccount;`
     if (this != &other) {
         accountNumber = other.accountNumber;
@@ -134,16 +132,4 @@ BankAccount BankAccount::createAccountFromInput() {
     std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 
     return BankAccount(num, name, bal);
-}
-
-// Non-member operator+
-BankAccount operator+(BankAccount lhs, double amount) {
-    lhs += amount; // Re-uses the member operator+=
-    return lhs;    // Returns a new object with the result
-}
-
-// Non-member operator-
-BankAccount operator-(BankAccount lhs, double amount) {
-    lhs -= amount; // Re-uses the member operator-=
-    return lhs;    // Returns a new object with the result
 }

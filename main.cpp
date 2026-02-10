@@ -137,7 +137,7 @@ int main() {
             if (acc1 && acc2) {
                 // Demonstrate the overloaded comparison operators
                 if (*acc1 == *acc2) {
-                    std::cout << "The accounts have the same account number (this shouldn't happen in this program)." << std::endl;
+                    std::cout << "The accounts have the same account number." << std::endl;
                 }
                 if (*acc1 < *acc2) {
                     std::cout << "Account " << acc1->getAccountNumber() << " has a smaller balance than account " << acc2->getAccountNumber() << "." << std::endl;

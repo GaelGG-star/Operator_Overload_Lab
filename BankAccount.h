@@ -19,16 +19,16 @@ public:
     BankAccount(const BankAccount& other); // Copy constructor
     BankAccount& operator=(const BankAccount& other); // Copy Assignment Operator
 
-    // Member operators
+    // Member operators that add and subtract money from the balance
     BankAccount& operator+=(double amount);
     BankAccount& operator-=(double amount);
 
-    // Comparison operators
+    // Comparison operators for comparing accounts
     bool operator==(const BankAccount& other) const;
     bool operator<(const BankAccount& other) const;
     bool operator>(const BankAccount& other) const;
 
-    // Static methods
+    // Static methods for printing and creating accounts
     static void printAccount(const BankAccount& account);
     static BankAccount createAccountFromInput();
 
@@ -41,10 +41,10 @@ public:
     std::string getAccountHolderName() const;
     double getBalance() const;
 
-    // Setter method
+    // Setter method for account holder name
     void setAccountHolderName(std::string name);
 
-    // Methods
+    // Methods for depositing and withdrawing money
     void deposit(double amount);
     void withdraw(double amount);
 };
